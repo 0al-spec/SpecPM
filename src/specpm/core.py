@@ -3647,6 +3647,7 @@ def validate_boundary_spec(
     for capability_id in required:
         validate_id(capability_id, "capability_id_invalid", errors, rel)
 
+    validate_boundary_scope(rel, spec, errors)
     validate_interfaces(rel, spec, warnings, errors)
     validate_effects(rel, spec, warnings, errors)
     validate_constraints(rel, spec, errors)
@@ -3660,6 +3661,27 @@ def validate_boundary_spec(
     validate_evidence_support_targets(rel, spec, warnings)
     validate_string_list(spec.get("keywords"), "keywords", errors, rel, allow_missing=True)
     return set(provided)
+
+
+def validate_boundary_scope(rel: str, spec: dict[str, Any], errors: list[Issue]) -> None:
+    scope = spec.get("scope")
+    if not isinstance(scope, dict):
+        return
+
+    for field, value in scope.items():
+        if field in {"includes", "excludes"}:
+            validate_string_list(value, f"scope.{field}", errors, rel)
+        elif field != "boundedContext" and not field.startswith("x-"):
+            errors.append(
+                Issue(
+                    "error",
+                    "unknown_scope_field",
+                    f"Unknown BoundarySpec scope field: {field}. "
+                    "Use scope.includes and scope.excludes for boundary lists.",
+                    rel,
+                    f"scope.{field}",
+                )
+            )
 
 
 def validate_interfaces(
