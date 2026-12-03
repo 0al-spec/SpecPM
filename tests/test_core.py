@@ -10486,6 +10486,46 @@ def test_validator_rejects_unknown_top_level_fields(tmp_path: Path) -> None:
     assert any(issue["code"] == "unknown_top_level_field" for issue in report["errors"])
 
 
+@pytest.mark.parametrize(
+    ("field", "value", "reported_path", "code"),
+    [
+        ("in", ["Label a tray"], "scope.in", "unknown_scope_field"),
+        ("out_of_scope", ["Ship the tray"], "scope.out_of_scope", "unknown_scope_field"),
+        ("incldues", ["Label a tray"], "scope.incldues", "unknown_scope_field"),
+        ("includes", "Label a tray", "scope.includes", "field_type_invalid"),
+        ("excludes", [17], "scope.excludes.0", "field_type_invalid"),
+        ("excludes", None, "scope.excludes", "field_type_invalid"),
+    ],
+)
+def test_validator_reports_boundary_scope_keys_and_types(
+    tmp_path: Path, field: str, value: Any, reported_path: str, code: str
+) -> None:
+    package = tmp_path / "boundary"
+    shutil.copytree(ROOT / "examples/email_tools", package)
+    spec_path = package / "specs/email-to-markdown.spec.yaml"
+    spec = yaml.safe_load(spec_path.read_text(encoding="utf-8"))
+    spec["scope"][field] = value
+    spec_path.write_text(yaml.safe_dump(spec), encoding="utf-8")
+
+    report = validate_package(package)
+
+    assert report["status"] == "invalid"
+    assert any(
+        issue["code"] == code and issue["field"] == reported_path for issue in report["errors"]
+    )
+
+
+def test_validator_accepts_optional_boundary_scope_lists(tmp_path: Path) -> None:
+    package = tmp_path / "boundary"
+    shutil.copytree(ROOT / "examples/email_tools", package)
+    spec_path = package / "specs/email-to-markdown.spec.yaml"
+    spec = yaml.safe_load(spec_path.read_text(encoding="utf-8"))
+    spec["scope"] = {"boundedContext": "example", "includes": []}
+    spec_path.write_text(yaml.safe_dump(spec), encoding="utf-8")
+
+    assert validate_package(package)["error_count"] == 0
+
+
 def test_validator_warns_on_missing_foreign_and_implementation_paths(tmp_path: Path) -> None:
     package = tmp_path / "advisory"
     shutil.copytree(ROOT / "examples/email_tools", package)

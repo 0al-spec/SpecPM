@@ -165,6 +165,12 @@ A `BoundarySpec` describes a bounded package contract. Required fields include:
 - `interfaces`
 - `evidence`
 
+Use `scope.includes` and `scope.excludes` for the optional lists of items
+inside and outside the boundary. Each supplied list contains strings and may
+be empty. `specpm validate` reports unknown scope keys and malformed lists
+with the source file and field path. Keys with the `x-` extension prefix
+can carry additional metadata.
+
 ## YAML Restrictions
 
 SpecPM accepts restricted YAML with JSON-compatible maps, arrays, strings,
