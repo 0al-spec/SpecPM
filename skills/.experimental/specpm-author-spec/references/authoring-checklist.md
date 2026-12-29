@@ -78,12 +78,14 @@ interfaces:
   inbound: []
   outbound: []
 constraints: []
-effects: []
+effects:
+  sideEffects: []
 evidence: []
 provenance:
-  confidence: medium
-  notes:
-    - Authored from repository docs and public API surface.
+  sourceConfidence:
+    intent: medium
+    boundary: medium
+    behavior: low
 implementationBindings: []
 ```
 
@@ -145,15 +147,11 @@ summary of the BoundarySpec capability `intentIds`. Do not add an intent to the
 manifest unless a concrete `provides.capabilities[].intentIds` mapping backs it,
 and do not omit a declared capability intent from the manifest summary.
 
-## Validation Commands
+## Validation commands
 
-```bash
-PYTHONPATH=src python3 -m specpm.cli validate . --json
-PYTHONPATH=src python3 -m specpm.cli inspect . --json
-PYTHONPATH=src python3 -m specpm.cli pack . -o /tmp/package.specpm.tgz --json
-specpm validate <package-dir> --json
-```
+In the product package use `specpm validate . --json` and `specpm inspect . --json`.
+For packaging, choose a fresh output path outside the package and run
+`specpm pack . -o <new-output-path> --json`.
 
-For PRs to external repositories, include a short motivation paragraph, state
-that runtime package behavior is unchanged when applicable, and explain whether
-a changeset or version bump is required.
+Only in a SpecPM source checkout, the equivalent CLI entry point is
+`PYTHONPATH=src python3 -m specpm.cli` with its development environment.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "SpecPM Legacy Boundaries"
+  short_description: "Recover reviewable contracts from legacy code"
+  default_prompt: "Use $specpm-legacy-boundaries to recover draft BoundarySpec contracts for one legacy component from its Hypercode map, recording composition obligations, conflicts, and evidence without changing application code."

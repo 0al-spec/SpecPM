@@ -40,6 +40,8 @@
 
 ## Boundary Red Flags
 
+Only for the SpecPM implementation itself, also check these risks.
+
 - SpecPM spec claims PRD generation in core.
 - Package content is described as trusted instructions.
 - SpecPM is made responsible for graph reasoning or ContextBuilder generation.
@@ -48,26 +50,15 @@
   or package execution.
 - Namespace claims imply machine-enforced ownership.
 
-## Validation Checklist
+## Product package checks
 
-Run at least:
+From the target package root, use `specpm validate . --json` and
+`specpm inspect . --json`. For an authorized packaging check, run
+`specpm pack . -o <new-output-path> --json` with a fresh path outside
+the package. Report skipped checks if the tool is unavailable.
 
-```bash
-PYTHONPATH=src python3 -m specpm.cli validate . --json
-```
+## Only for maintainers of SpecPM itself
 
-For external self-spec PRs, also prefer:
-
-```bash
-PYTHONPATH=src python3 -m specpm.cli inspect . --json
-PYTHONPATH=src python3 -m specpm.cli pack . -o /tmp/package.specpm.tgz --json
-```
-
-For SpecPM repository changes, also prefer:
-
-```bash
-pytest tests/test_core.py -q -k "spec or workflow or issue_template"
-git diff --check
-```
-
-Use broader tests when behavior, schemas, workflows, or generated docs changed.
+From the SpecPM source checkout, use its development environment and run
+`PYTHONPATH=src python3 -m specpm.cli validate . --json`,
+`pytest tests/test_core.py -q` and `git diff --check`.

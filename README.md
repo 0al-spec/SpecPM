@@ -452,18 +452,16 @@ API.
 
 ## Agent Skills
 
-SpecPM also ships experimental Agent Skills for agents that need to author or
-review SpecPM packages:
+Start with `$legacy-to-specs` for an existing application. Install all five
+experimental skills together to keep the mapping and contract workflows available.
 
-- `skills/.experimental/specpm-author-spec`
-- `skills/.experimental/specpm-review-spec`
+- `skills/.experimental/legacy-to-specs` — Coordinate incremental specification recovery across application components.
+- `skills/.experimental/hypercode-architecture-map` — Map implementation evidence to Hypercode roles and compare architecture revisions.
+- `skills/.experimental/specpm-legacy-boundaries` — Recover draft consumer contracts and parent obligations from legacy code.
+- `skills/.experimental/specpm-author-spec` — Write a manifest and BoundarySpecs.
+- `skills/.experimental/specpm-review-spec` — Check claims, evidence and package consistency.
 
-Install them through Codex after the branch is available on GitHub:
-
-```bash
-$skill-installer install https://github.com/0al-spec/SpecPM/tree/main/skills/.experimental/specpm-author-spec
-$skill-installer install https://github.com/0al-spec/SpecPM/tree/main/skills/.experimental/specpm-review-spec
-```
+See [installation and updates](skills/README.md).
 
 These skills are repository-managed instructions and references. They do not
 change SpecPM CLI behavior, schemas, JSON contracts, registry behavior, or the

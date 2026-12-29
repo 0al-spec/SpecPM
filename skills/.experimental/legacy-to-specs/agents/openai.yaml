@@ -1,0 +1,4 @@
+interface:
+  display_name: "SpecPM Legacy to Specs"
+  short_description: "Coordinate HC maps and SpecPM contract recovery"
+  default_prompt: "Use $legacy-to-specs to incrementally specify an existing application with a Hypercode architecture map and SpecPM boundary contracts, tracking coverage, conflicts, and evidence through small reviewable passes."

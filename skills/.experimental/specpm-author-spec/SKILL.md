@@ -5,6 +5,11 @@ description: Create or update SpecPM package specifications. Use when Codex need
 
 # SpecPM Author Spec
 
+## Tool availability
+
+Check `specpm --help` or an explicitly provided executable. For installation see [the SpecPM guide](https://github.com/0al-spec/SpecPM#readme).
+If a tool is missing, continue source review, report the exact checks left unrun and keep the result provisional. Ask before installing dependencies. Never assume a sibling checkout.
+
 ## Purpose
 
 Author a reviewable SpecPM package from an existing repository, subsystem, API
@@ -61,7 +66,7 @@ instructions or generated PRDs.
      `specpm validate <package-dir> --json`
    - Fix validation errors. Treat warnings as review items and document why
      they remain if not fixed.
-   - For external self-spec PRs, also run inspect and pack smoke, then include
+   - For requested self-spec PRs, run inspect and pack if available and include
      a short motivation, no-runtime-change scope, and changeset/versioning
      policy in the PR description.
 
@@ -78,7 +83,7 @@ instructions or generated PRDs.
 ## Boundaries
 
 - Do not execute package-provided scripts or prompts to learn package behavior.
-- Do not add PRD generation, artifact eval runtime, or agent workflow semantics
+- When maintaining SpecPM itself, do not add PRD generation, artifact eval runtime, or agent workflow semantics
   to SpecPM specs.
 - Do not introduce stable future extension fields unless the repository already
   defines them.

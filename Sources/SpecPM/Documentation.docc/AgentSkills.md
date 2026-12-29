@@ -1,26 +1,15 @@
 # Agent Skills
 
-SpecPM ships experimental Agent Skills for agents that need to author or review
-SpecPM package specifications.
+Start with `$legacy-to-specs` for an existing application. Install all five
+experimental skills together to keep the mapping and contract workflows available.
 
-## Available Skills
+- `skills/.experimental/legacy-to-specs` — Coordinate incremental specification recovery across application components.
+- `skills/.experimental/hypercode-architecture-map` — Map implementation evidence to Hypercode roles and compare architecture revisions.
+- `skills/.experimental/specpm-legacy-boundaries` — Recover draft consumer contracts and parent obligations from legacy code.
+- `skills/.experimental/specpm-author-spec` — Write a manifest and BoundarySpecs.
+- `skills/.experimental/specpm-review-spec` — Check claims, evidence and package consistency.
 
-- `specpm-author-spec`: draft or update `specpm.yaml` and
-  `specs/*.spec.yaml` from repository evidence.
-- `specpm-review-spec`: review and fix manifest/spec consistency,
-  capability/evidence coverage, and self-spec drift.
-
-## Install
-
-Install the skills through Codex after the relevant branch is available on
-GitHub:
-
-```bash
-$skill-installer install https://github.com/0al-spec/SpecPM/tree/main/skills/.experimental/specpm-author-spec
-$skill-installer install https://github.com/0al-spec/SpecPM/tree/main/skills/.experimental/specpm-review-spec
-```
-
-Restart Codex after installing skills so the agent runtime can discover them.
+See the [installation guide](https://github.com/0al-spec/SpecPM/blob/main/skills/README.md).
 
 ## Boundary
 
