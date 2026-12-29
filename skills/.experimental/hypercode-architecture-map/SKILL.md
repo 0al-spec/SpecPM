@@ -7,6 +7,11 @@ description: "Create, iteratively simplify, and compare source-grounded applicat
 
 Produce a compact, reviewable composition with implementation evidence. Mapping does not authorize code changes or publishing review comments.
 
+## Tool availability
+
+Check `hypercode --help` or an explicitly provided executable. For installation see [the Hypercode guide](https://github.com/0al-spec/Hypercode#readme).
+If a tool is missing, continue source review, report the exact checks left unrun and keep the result provisional. Ask before installing dependencies. Never assume a sibling checkout.
+
 ## Model boundary
 
 - `.hc`: one root for the agreed scope, responsibility names, nesting, optional `.class` and `#id`. Composition does not imply execution order, data flow, inheritance, or arbitrary graph edges.

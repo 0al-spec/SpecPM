@@ -7760,6 +7760,35 @@ def test_repository_agent_skills_are_installable_and_self_described() -> None:
         assert f"{repo_skill_path}/SKILL.md" in owned_binding_paths
 
 
+def test_skill_bundle_installation(tmp_path: Path) -> None:
+    target = tmp_path / "product space/.codex/skills"
+    command = [sys.executable, str(ROOT / "skills/install.py"), "--target", str(target)]
+    subprocess.run(command, cwd=tmp_path, check=True)
+    assert {p.name for p in target.iterdir()} == set(AGENT_SKILLS)
+    for name, skill in AGENT_SKILLS.items():
+        for item in ("SKILL.md", "agents/openai.yaml", skill["reference"], "LICENSE.txt"):
+            assert (target / name / item).read_bytes() == (
+                AGENT_SKILL_ROOT / name / item
+            ).read_bytes()
+
+
+def test_skill_bundle_preflights_conflicts(tmp_path: Path) -> None:
+    target = tmp_path / "skills"
+    existing = target / "specpm-review-spec"
+    existing.mkdir(parents=True)
+    local = existing / "SKILL.md"
+    local.write_text("local edits", encoding="utf-8")
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "skills/install.py"), "--target", str(target)],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode != 0 and "Already installed" in result.stderr
+    assert list(target.iterdir()) == [existing]
+    assert local.read_text(encoding="utf-8") == "local edits"
+
+
 def test_authoring_skill_example_validates(tmp_path: Path) -> None:
     checklist = AGENT_SKILL_ROOT / "specpm-author-spec/references/authoring-checklist.md"
     manifest, boundary = re.findall(

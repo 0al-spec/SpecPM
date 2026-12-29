@@ -1882,6 +1882,7 @@ implementationBindings:
     files:
       owned:
         - skills/README.md
+        - skills/install.py
         - skills/.experimental/legacy-to-specs/SKILL.md
         - skills/.experimental/legacy-to-specs/agents/openai.yaml
         - skills/.experimental/legacy-to-specs/references/coverage.md

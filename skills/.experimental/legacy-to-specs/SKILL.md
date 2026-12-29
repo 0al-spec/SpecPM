@@ -7,6 +7,12 @@ description: "Coordinate Hypercode architecture mapping and SpecPM legacy bounda
 
 Turn an agreed application scope into a compact HC architecture map and reviewable SpecPM consumer contracts through small passes. This skill coordinates two specialist workflows; it does not replace their semantics or authoring guidance.
 
+## Tool availability
+
+Check `hypercode --help` or an explicitly provided executable. For installation see [the Hypercode guide](https://github.com/0al-spec/Hypercode#readme).
+Check `specpm --help` or an explicitly provided executable. For installation see [the SpecPM guide](https://github.com/0al-spec/SpecPM#readme).
+If a tool is missing, continue source review, report the exact checks left unrun and keep the result provisional. Ask before installing dependencies. Never assume a sibling checkout.
+
 ## Specialist routing
 
 - Apply [hypercode-architecture-map](../hypercode-architecture-map/SKILL.md) to create, simplify, expand, or compare `.hc/.hcs` maps.

@@ -1,6 +1,6 @@
 # Claim review and sufficiency
 
-Use these examples to check a recovered contract; they are observations from PhotoLoupe and PhotoExport pilots, not universal UI requirements.
+Use the synthetic cases below to check the limits of each claim.
 
 ## Evidence labels
 
@@ -14,29 +14,32 @@ Use these examples to check a recovered contract; they are observations from Pho
 
 Extraction confidence and runtime confidence are independent. An evidence path must support its associated claim; file existence alone is insufficient.
 
-## Three examples from the pilot
+## Synthetic examples
 
-### Profile conflict
+### Conflicting profiles
 
-- Product goal: the lens shows the point under the finger, including outside the photo.
-- Floating observation: sampling returns the supplied touch without photo-edge clamping.
-- Legacy observation: sampling clamps to an inset photo rectangle.
-- Draft constraints can describe both behaviors with explicit profile scope. If the product requires raw sampling in every profile, record legacy as a known mismatch.
-- Review decision: accept a bounded profile exception or retain the universal requirement and plan a separate fix. Do not declare the profiles interchangeable or fix code during extraction.
+A batch importer promises to reject every row with a missing identifier.
+Strict mode rejects such rows. Compatibility mode generates an identifier.
+Describe both branches and ask whether the exception is intended. Keep the
+universal promise disputed until the owner decides.
 
-### Correct parts, incomplete parent
+### Parent obligations
 
-Sampling returns a point; Placement keeps the displayed circle within a usable viewport; Lens renders its supplied sample. Their individual contracts do not ensure the same current input and coordinate space.
-
-The parent needs coordinate adaptation, sample freshness, matching renderer/orientation, gesture teardown, and profile consistency obligations. Stopping the displayed circle at a boundary must not silently change the sample unless the profile contract specifies that behavior. Real scrolling, gesture arbitration, and frame synchronization remain runtime unknowns without execution evidence.
+A parser can reject a row and a store can write valid rows. Neither guarantees
+that a rejected batch leaves the store unchanged. Inspect transaction ownership
+and rollback at the parent. Request a test with a valid row followed by a bad one.
 
 ### Goal owned elsewhere
 
-The broad goal “removed location must not leak through the export name” belongs to ExportNaming and the completed-export snapshot boundary. The pilot source retained the original filename stem after partial removal, while Remove All discarded it. Record the goal, observed limitation, responsible boundary, and open applicability decision. A loupe contract cannot provide that privacy guarantee; a filename test declaration cannot prove it.
+A requirement to hide identifiers in error messages belongs to the diagnostic
+formatter and its callers. A validator that rejects identifiers cannot establish
+what a downstream logger records.
 
-## External handoff from the export pilot
+### External handoff
 
-Files exposes a system result callback; Photos awaits resource-creation completion; the observed Share adapter only prepares a file URL and observes sheet dismissal. These signals support different claims. Do not infer successful external delivery from presentation or dismissal, or infer actual persisted bytes from unchanged API inputs. Describe who owns the payload and how long it must remain available; best-effort cleanup is not proof of successful deletion or safe timing relative to asynchronous consumers.
+An export queue returns a ticket. This establishes acceptance by the queue.
+Leave processing and delivery unverified until the worker and recipient report
+the outcome for that ticket.
 
 ## Sufficient versus excessive
 
@@ -49,10 +52,10 @@ A consumer should be able to answer:
 
 A small consumer example or scenario should be explainable through the contract alone. Trim duplicated algorithms, class inventories, and decorative boundaries. Preserve externally significant thresholds and preconditions. A transparent known mismatch is a useful result; more `MUST` statements are not a quality metric.
 
-## Version drift found during the pilot
+## Version checks
 
-Use `effects.sideEffects` and `provenance.sourceConfidence` from the current authoring checklist. Validate the resulting package with the target CLI and record any version differences.
-
-A tool checkout revision does not identify an existing compiled binary. Record the actual executable/version or digest; leave its build revision unknown when it cannot be established.
-
-Capability declarations in one manifest did not eliminate every `required_capability_unresolved` warning in the pilot validator. Check bindings and diagnostics before inferring a missing dependency, and keep real external host requirements. A package declaration is not proof that the consuming runtime provides it.
+Use the current authoring checklist for `effects.sideEffects` and
+`provenance.sourceConfidence`. Record the validator version and diagnostics.
+A source checkout alone does not identify the executable. For unresolved
+capabilities, check the consuming binding and registry before declaring a
+missing provider. A manifest alone cannot establish runtime availability.

@@ -7,6 +7,12 @@ description: "Recover reviewable SpecPM BoundarySpec drafts from legacy code usi
 
 Recover contracts that let a consumer judge and use an existing component without reading its implementation. Begin with one bounded capability and its significant parts; expand through the application after reviewing that pilot. Specification recovery does not authorize application fixes, acceptance, or publication.
 
+## Tool availability
+
+Check `hypercode --help` or an explicitly provided executable. For installation see [the Hypercode guide](https://github.com/0al-spec/Hypercode#readme).
+Check `specpm --help` or an explicitly provided executable. For installation see [the SpecPM guide](https://github.com/0al-spec/SpecPM#readme).
+If a tool is missing, continue source review, report the exact checks left unrun and keep the result provisional. Ask before installing dependencies. Never assume a sibling checkout.
+
 ## Keep three decisions separate
 
 - **Origin:** observed behavior, stated product requirement, or inferred integration obligation.
