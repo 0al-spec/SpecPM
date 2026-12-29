@@ -78,12 +78,14 @@ interfaces:
   inbound: []
   outbound: []
 constraints: []
-effects: []
+effects:
+  sideEffects: []
 evidence: []
 provenance:
-  confidence: medium
-  notes:
-    - Authored from repository docs and public API surface.
+  sourceConfidence:
+    intent: medium
+    boundary: medium
+    behavior: low
 implementationBindings: []
 ```
 

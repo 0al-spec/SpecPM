@@ -208,6 +208,18 @@ ADD_SPECPACKAGES_ISSUE_URL = (
 PULL_REQUEST_TEMPLATE = ROOT / ".github/PULL_REQUEST_TEMPLATE.md"
 AGENT_SKILL_ROOT = ROOT / "skills/.experimental"
 AGENT_SKILLS = {
+    "legacy-to-specs": {
+        "capability": "specpm.agent_skills.legacy_recovery",
+        "reference": "references/coverage.md",
+    },
+    "hypercode-architecture-map": {
+        "capability": "specpm.agent_skills.architecture_mapping",
+        "reference": "references/validation.md",
+    },
+    "specpm-legacy-boundaries": {
+        "capability": "specpm.agent_skills.legacy_boundaries",
+        "reference": "references/claim-review.md",
+    },
     "specpm-author-spec": {
         "capability": "specpm.agent_skills.spec_authoring",
         "reference": "references/authoring-checklist.md",
@@ -7712,6 +7724,10 @@ def test_repository_agent_skills_are_installable_and_self_described() -> None:
         for path in binding["files"].get("owned", [])
     }
 
+    entry = (AGENT_SKILL_ROOT / "legacy-to-specs/SKILL.md").read_text(encoding="utf-8")
+    for name in AGENT_SKILLS.keys() - {"legacy-to-specs"}:
+        assert f"(../{name}/SKILL.md)" in entry
+
     for skill_name, expected in AGENT_SKILLS.items():
         skill_dir = AGENT_SKILL_ROOT / skill_name
         skill_doc = skill_dir / "SKILL.md"
@@ -7742,6 +7758,20 @@ def test_repository_agent_skills_are_installable_and_self_described() -> None:
         assert expected["capability"] in boundary_capabilities
         assert f"{repo_skill_path}/SKILL.md" in evidence_paths
         assert f"{repo_skill_path}/SKILL.md" in owned_binding_paths
+
+
+def test_authoring_skill_example_validates(tmp_path: Path) -> None:
+    checklist = AGENT_SKILL_ROOT / "specpm-author-spec/references/authoring-checklist.md"
+    manifest, boundary = re.findall(
+        r"```yaml\n(.*?)```", checklist.read_text(encoding="utf-8"), re.S
+    )
+    (tmp_path / "specpm.yaml").write_text(manifest, encoding="utf-8")
+    (tmp_path / "specs").mkdir()
+    spec = tmp_path / "specs/example.package.spec.yaml"
+    spec.write_text(boundary, encoding="utf-8")
+    report = validate_package(tmp_path)
+    assert report["status"] == "valid", report
+    assert report["warning_count"] == 0, report
 
 
 def test_golden_inspect_json_contract() -> None:

@@ -1,0 +1,4 @@
+interface:
+  display_name: "SpecPM Hypercode Architecture Map"
+  short_description: "Map architecture and refine it for PR review"
+  default_prompt: "Use $hypercode-architecture-map to map one application component to its source and report unresolved roles."

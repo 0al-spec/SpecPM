@@ -90,6 +90,9 @@ index:
       - specpm.conformance.fixture_manifest
       - specpm.conformance.public_enterprise_registry_suite
       - specpm.documentation.docc_site
+      - specpm.agent_skills.legacy_recovery
+      - specpm.agent_skills.architecture_mapping
+      - specpm.agent_skills.legacy_boundaries
       - specpm.agent_skills.spec_authoring
       - specpm.agent_skills.spec_review
       - specpm.cli.public_surface
